@@ -1,26 +1,26 @@
-# Processing Benchmark Suite
+# MultiModelAI
 
 [![Next.js](https://img.shields.io/badge/Next.js-16--App%20Router-black?style=for-the-badge&logo=next.js)](https://nextjs.org/)
 [![React](https://img.shields.io/badge/React-19-blue?style=for-the-badge&logo=react)](https://reactjs.org/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind--4-Emerald-064e3b?style=for-the-badge&logo=tailwind-css)](https://tailwindcss.com/)
 
-A web application for comparing algorithm outputs and metrics.
+A web app that sends one prompt to OpenAI, Anthropic, and Google models and shows the responses side by side, with word-level diffs and time-to-first-token (TTFT) measurements.
 
-## Live Demo
+## Live demo
 
-Live Deployment: [multi-model-ai-ganesh.vercel.app](https://multi-model-ai-ganesh.vercel.app/)
+Live deployment: [multi-model-ai-ganesh.vercel.app](https://multi-model-ai-ganesh.vercel.app/)
 
-![Live Demo](docs/media/demo.gif)
+![Walkthrough of the comparison grid and the engine configuration panel](docs/media/demo.gif)
 
-[Watch full MP4 walkthrough](docs/media/demo.mp4)
+[Watch the MP4 walkthrough](docs/media/demo.mp4)
 
 ## Screenshots
 
-| Comparison Grid | Modular Engine Configuration |
+| Comparison grid | Engine configuration |
 | :---: | :---: |
-| ![Comparison Grid](docs/media/screenshot-desktop.png) | ![Modular Engine Configuration](docs/media/screenshot-interactive.png) |
+| ![Prompt editor above OpenAI, Anthropic, and Google response columns](docs/media/screenshot-desktop.png) | ![Expanded configuration panel with one API key field per provider](docs/media/screenshot-interactive.png) |
 
-## Workflow Architecture
+## Workflow
 
 ```mermaid
 graph TD
@@ -32,7 +32,7 @@ graph TD
     F --> G[Save to Chronicle & Refine]
 ```
 
-## Directory Structure
+## Directory structure
 
 ```text
 /
@@ -43,27 +43,27 @@ graph TD
 └── package.json       # Dependencies & Scripts
 ```
 
-## Metrics Collection
+## Metrics
 
-Captures TTFT (Time To First Token) latency during execution. 
-Uses the `diff` algorithm to display word-level differences between outputs.
+The app records TTFT during each run and uses the `diff` package to show word-level differences between outputs.
 
 ## Features
 
-*   **Diffing**: Compare text outputs side-by-side.
-*   **Scroll Synchronization**: Scroll multiple columns simultaneously.
-*   **Configuration**: Adjust Temperature, Top-P, and Max Tokens per column.
-*   **Session Storage**: Saves history to `localStorage`.
+- Side-by-side comparison of text outputs.
+- Synchronized scrolling across columns.
+- Per-column settings for temperature, top-p, and max tokens.
+- Run history saved to `localStorage`.
 
-## Tech Stack
+## Tech stack
 
 | Layer | Technology |
 | :--- | :--- |
-| **Framework** | Next.js 16 |
-| **State** | React 19 |
-| **Styling** | Tailwind CSS 4 |
+| Framework | Next.js 16 |
+| UI | React 19 |
+| Styling | Tailwind CSS 4 |
+| AI SDK | Vercel AI SDK 7 with OpenAI, Anthropic, and Google providers |
 
-## Getting Started
+## Getting started
 
 ```bash
 git clone https://github.com/GaneshArwan/MultiModelAI.git
@@ -72,9 +72,9 @@ npm install
 npm run dev
 ```
 
-## Deployment
+## API keys
 
-Requires client-side API keys. Keys are stored locally in the browser and passed directly to the provider endpoints.
+Each user supplies their own API keys, which are stored locally in the browser.
 
 ## License
 
