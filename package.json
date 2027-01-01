@@ -11,10 +11,10 @@
     "lint": "next lint"
   },
   "dependencies": {
-    "@ai-sdk/anthropic": "^4.0.127",
-    "@ai-sdk/google": "^4.0.148",
-    "@ai-sdk/openai": "^4.0.143",
-    "@ai-sdk/react": "^4.0.214",
+    "@ai-sdk/anthropic": "^4.0.129",
+    "@ai-sdk/google": "^4.0.149",
+    "@ai-sdk/openai": "^4.0.145",
+    "@ai-sdk/react": "^4.0.218",
     "@base-ui/react": "^1.10.0",
     "@tailwindcss/postcss": "^4.3.5",
     "@tailwindcss/typography": "^0.5.19",
